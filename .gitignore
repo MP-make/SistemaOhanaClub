@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+build/
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+venv/
+backups/
+*.dump
+*.log
+.env.*
+dist/
+.vscode/
+docker-compose.yaml
