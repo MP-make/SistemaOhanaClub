@@ -24,7 +24,7 @@ export const CierreCajaScreen: React.FC = () => {
     if (!localTest) return;
     const controller = new AbortController();
     setError(false);
-    fetch(`http://localhost:8000/api/caja/cierre?periodo=${encodeURIComponent(periodo)}`, { signal: controller.signal })
+    fetch(`${(import.meta as any).env?.VITE_API_URL || 'http://localhost:8000/api'}/caja/cierre?periodo=${encodeURIComponent(periodo)}`, { signal: controller.signal })
       .then(async res => {
         if (!res.ok) throw new Error(`FastAPI: ${res.status}`);
         return res.json();

@@ -37,7 +37,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({ onNavigate, on
         ).slice(0, 4));
 
         if (localTest) {
-          const res = await fetch('http://localhost:8000/api/caja/dashboard-metricas');
+          const res = await fetch(`${(import.meta as any).env?.VITE_API_URL || 'http://localhost:8000/api'}/caja/dashboard-metricas`);
           if (!res.ok) throw new Error(`FastAPI: ${res.status}`);
           const data = await res.json();
           if (cancelled) return;
